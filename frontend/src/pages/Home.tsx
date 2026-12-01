@@ -44,7 +44,7 @@ function Hero() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-5 max-w-2xl text-base sm:text-lg leading-7 text-ink-soft text-pretty">
-              Trueline Publisher is an International Academic Publisher committed to advancing Research across Biomedical Sciences, Life Sciences, Engineering, Technology, Management, Humanities, Social Sciences, and Multidisciplinary fields through Rigorous Peer Review, Ethical Publishing, Scopus-Indexed and Web of Science Journals (SCI, SCIE, ESCI, AHCI, PubMed, T&R), Books, Conference Proceedings, and Global Research Visibility.
+              Trueline Publisher is an International Academic Publisher committed to advancing Research across Biomedical Sciences, Life Sciences, Engineering, Technology, Management, Humanities, Social Sciences, and Multidisciplinary fields through Rigorous Peer Review, Ethical Publishing, a transparent roadmap toward Scopus and Web of Science indexing (SCI, SCIE, ESCI, AHCI, PubMed, T&R), Books, Conference Proceedings, and Global Research Visibility.
             </p>
           </Reveal>
           <Reveal delay={0.16}>

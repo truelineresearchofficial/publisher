@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "test": "vitest run"
+    "test": "vitest run",
+    "import:books": "cd ../backend && python -m app.scripts.import_books",
+    "import:books:apply": "cd ../backend && python -m app.scripts.import_books --apply"
   },
   "dependencies": {
     "framer-motion": "^11.3.8",

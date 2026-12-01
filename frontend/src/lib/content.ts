@@ -133,6 +133,10 @@ export const NAV: NavItem[] = [
     to: '/books',
   },
   {
+    label: 'Bookstore',
+    to: '/bookstore',
+  },
+  {
     label: 'Trueline Group',
     to: '#',
     group: true,
@@ -148,7 +152,7 @@ export const GROUP_LINKS: { label: string; href: string }[] = [
   { label: 'Trueline Publisher', href: 'https://truelinepublisher.in/' },
   { label: 'Trueline Spectrum', href: 'https://www.truelinespectrum.in/' },
   { label: 'Jaeid Journal', href: 'https://www.jaeid.com/' },
-  { label: 'StartNet Ventures', href: 'https://startnetx.in/' },
+  { label: 'StartNet Ventures', href: 'https://startnet.in/' },
 ]
 
 // ── Positioning: the three message pillars (every page maps to one) ─────────
@@ -349,6 +353,11 @@ export const INDEXING_STATUS = [
   { name: 'DOAJ', state: 'Planned', note: 'Application to follow the required continuous-publication window.' },
   { name: 'UGC-CARE', state: 'Planned', note: 'Eligibility roadmap for the Indian academic context.' },
   { name: 'Scopus', state: 'Roadmap', note: 'Targeted after an indexing track record is established.' },
+  {
+    name: 'Web of Science (SCI / SCIE / ESCI / AHCI)',
+    state: 'Roadmap',
+    note: 'Targeted after an indexing track record is established, in line with Clarivate’s own evaluation criteria.',
+  },
   { name: 'LOCKSS / CLOCKSS', state: 'Planned', note: 'Digital-preservation arrangement for long-term archiving.' },
 ]
 

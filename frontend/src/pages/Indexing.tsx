@@ -1,5 +1,13 @@
 import { Database } from 'lucide-react'
 import { Container, Reveal, SectionHead } from '../lib/ui'
+import { INDEXING_STATUS } from '../lib/content'
+
+const STATE_BADGE_CLASS: Record<string, string> = {
+  'Built-in': 'border-brand-200 bg-brand-50 text-brand-700',
+  'In progress': 'border-gold/30 bg-gold/10 text-ink-soft',
+  Planned: 'text-ink-faint',
+  Roadmap: 'text-ink-faint',
+}
 
 export default function Indexing() {
   return (
@@ -29,28 +37,23 @@ export default function Indexing() {
 
             <div className="lg:col-span-8">
               <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-card">
-                <div className="grid grid-cols-2 border-b border-line bg-mist px-6 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint">
+                <div className="grid grid-cols-[1fr,auto] gap-4 border-b border-line bg-mist px-6 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint sm:grid-cols-[1fr,2fr,auto]">
                   <div>Category</div>
-                  <div>Description</div>
+                  <div className="hidden sm:block">Note</div>
+                  <div>Status</div>
                 </div>
-                {[
-                  [
-                    'Web of Science Indexed',
-                    'Published in journals indexed in the Web of Science database, ensuring global visibility, citation impact, and international recognition.',
-                  ],
-                  [
-                    'Scopus Indexed',
-                    'Published in Scopus-indexed journals that meet internationally recognized editorial, ethical, and quality standards.',
-                  ],
-                  [
-                    'Peer-Reviewed Journal',
-                    'Every manuscript undergoes a rigorous double-blind peer review process to ensure academic quality, originality, and research integrity.',
-                  ],
-                ].map(([category, description], i) => (
-                  <Reveal key={i} delay={i * 0.04}>
-                    <div className={`grid grid-cols-2 items-center px-6 py-4 text-[14px] ${i ? 'border-t border-line' : ''}`}>
-                      <div className="font-display text-[16px] font-semibold text-ink">{category}</div>
-                      <div className="text-ink-soft">{description}</div>
+                {INDEXING_STATUS.map((entry, i) => (
+                  <Reveal key={entry.name} delay={i * 0.04}>
+                    <div
+                      className={`grid grid-cols-[1fr,auto] items-center gap-4 px-6 py-4 text-[14px] sm:grid-cols-[1fr,2fr,auto] ${
+                        i ? 'border-t border-line' : ''
+                      }`}
+                    >
+                      <div className="font-display text-[15px] font-semibold text-ink">{entry.name}</div>
+                      <div className="hidden text-ink-soft sm:block">{entry.note}</div>
+                      <span className={`badge justify-self-end ${STATE_BADGE_CLASS[entry.state] ?? 'text-ink-faint'}`}>
+                        {entry.state}
+                      </span>
                     </div>
                   </Reveal>
                 ))}

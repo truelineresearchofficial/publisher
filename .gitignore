@@ -21,5 +21,15 @@ frontend/dist/
 coverage/
 *.tsbuildinfo
 
+# generated import reports
+backend/app/scripts/import_report_*.json
+
+# local-dev admin-uploaded cover images (portable upload_dir default)
+backend/var/
+
 # misc
 .DS_Store
+.tmp_artifact/
+
+# dev scratch workspace (mockups, helper scripts, raw API dumps) — never ships
+scratch_preview/

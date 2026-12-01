@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -7,6 +7,10 @@ import About from './pages/About'
 import EditorialStandards from './pages/EditorialStandards'
 import Indexing from './pages/Indexing'
 import Books from './pages/Books'
+import Bookstore from './pages/Bookstore'
+import BookDetailPage from './pages/BookDetailPage'
+import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
 import AuthorServices from './pages/AuthorServices'
 import ServiceCategoryPage from './components/ServiceCategoryPage'
 import { AUTHOR_SERVICE_CATEGORIES } from './lib/authorServices'
@@ -14,7 +18,19 @@ import Institutions from './pages/Institutions'
 import InstitutionHighlightPage from './pages/InstitutionHighlightPage'
 import { INSTITUTION_HIGHLIGHTS_DETAIL } from './lib/institutionHighlights'
 import Contact from './pages/Contact'
+import TermsAndConditions from './pages/TermsAndConditions'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import CustomerRegistration from './pages/CustomerRegistration'
 import NotFound from './pages/NotFound'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminBooks from './pages/admin/AdminBooks'
+import AdminBookForm from './pages/admin/AdminBookForm'
+import AdminOrders from './pages/admin/AdminOrders'
+import AdminOrderDetail from './pages/admin/AdminOrderDetail'
+import AdminRegistrations from './pages/admin/AdminRegistrations'
+import AdminRegistrationDetail from './pages/admin/AdminRegistrationDetail'
+import AdminAuditLog from './pages/admin/AdminAuditLog'
+import RequireAdminAuth from './components/admin/RequireAdminAuth'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -33,10 +49,15 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Admin pages get their own minimal chrome — no public nav/footer, and
+  // nothing here advertises /admin anywhere in the public site.
+  const isAdmin = pathname.startsWith('/admin')
+
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollManager />
-      <Nav />
+      {!isAdmin && <Nav />}
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -44,6 +65,10 @@ export default function App() {
           <Route path="/editorial-standards" element={<EditorialStandards />} />
           <Route path="/indexing" element={<Indexing />} />
           <Route path="/books" element={<Books />} />
+          <Route path="/bookstore" element={<Bookstore />} />
+          <Route path="/bookstore/:slug" element={<BookDetailPage />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/author-services" element={<AuthorServices />} />
           {AUTHOR_SERVICE_CATEGORIES.map((c) => (
             <Route key={c.slug} path={c.route} element={<ServiceCategoryPage category={c} />} />
@@ -53,10 +78,89 @@ export default function App() {
             <Route key={h.slug} path={h.route} element={<InstitutionHighlightPage highlight={h} />} />
           ))}
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<TermsAndConditions />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/register" element={<CustomerRegistration />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          {/* The Dashboard page was removed from the admin interface; an
+              old bookmark or link to the bare /admin path still lands
+              signed-in admins somewhere useful instead of a dead page. */}
+          <Route
+            path="/admin"
+            element={
+              <RequireAdminAuth>
+                <Navigate to="/admin/books" replace />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/books"
+            element={
+              <RequireAdminAuth>
+                <AdminBooks />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/books/new"
+            element={
+              <RequireAdminAuth>
+                <AdminBookForm />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/books/:id/edit"
+            element={
+              <RequireAdminAuth>
+                <AdminBookForm />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/registrations"
+            element={
+              <RequireAdminAuth>
+                <AdminRegistrations />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/registrations/:id"
+            element={
+              <RequireAdminAuth>
+                <AdminRegistrationDetail />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/orders"
+            element={
+              <RequireAdminAuth>
+                <AdminOrders />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/orders/:orderId"
+            element={
+              <RequireAdminAuth>
+                <AdminOrderDetail />
+              </RequireAdminAuth>
+            }
+          />
+          <Route
+            path="/admin/audit-log"
+            element={
+              <RequireAdminAuth>
+                <AdminAuditLog />
+              </RequireAdminAuth>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Footer />
+      {!isAdmin && <Footer />}
     </div>
   )
 }

@@ -1,9 +1,28 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react'
+import { ChevronDown, Menu, ShoppingCart, X, ArrowRight } from 'lucide-react'
 import { NAV, GROUP_LINKS, type NavItem } from '../lib/content'
 import { Wordmark } from './Marks'
+import { useCart } from '../context/CartContext'
+
+function CartLink() {
+  const { count } = useCart()
+  return (
+    <Link
+      to="/cart"
+      aria-label={`Cart${count > 0 ? `, ${count} item${count === 1 ? '' : 's'}` : ''}`}
+      className="relative grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:border-ink/40 hover:bg-canvas"
+    >
+      <ShoppingCart className="h-[18px] w-[18px]" />
+      {count > 0 && (
+        <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand-500 px-1 text-[10px] font-semibold text-white">
+          {count > 99 ? '99+' : count}
+        </span>
+      )}
+    </Link>
+  )
+}
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -100,6 +119,7 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <CartLink />
             <button
               className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink xl:hidden"
               onClick={() => setMobile((v) => !v)}

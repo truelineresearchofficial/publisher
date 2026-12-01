@@ -71,6 +71,11 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link to="/register" className={linkClass}>
+                    Register
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -135,9 +140,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom copyright bar — centered */}
-        <div className="mt-7 border-t border-white/[0.12] pt-5 text-center text-[13px] text-white/80">
-          © {new Date().getFullYear()} Trueline Publisher. All rights reserved.
+        {/* Bottom bar — copyright + legal links, centered */}
+        <div className="mt-7 flex flex-col items-center gap-2 border-t border-white/[0.12] pt-5 text-center text-[13px] text-white/80 sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Trueline Publisher. All rights reserved.</span>
+          <span className="flex items-center gap-3">
+            <Link to="/terms" className="hover:text-[#00A99D]">
+              Terms &amp; Conditions
+            </Link>
+            <span className="text-white/30">·</span>
+            <Link to="/privacy" className="hover:text-[#00A99D]">
+              Privacy Policy
+            </Link>
+          </span>
         </div>
       </div>
     </footer>
