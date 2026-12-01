@@ -18,12 +18,23 @@ services:
     build: ./backend
     restart: unless-stopped
     mem_limit: 512m
+    environment:
+      # config.py's default upload_dir is a path inside the image, not the
+      # volume mounted below — make it explicit so covers actually persist.
+      - UPLOAD_DIR=/app/uploads/covers
     volumes:
       # OAuth token JSON lives on the host, mounted read-only (never in the image)
       - /data/trueline/secrets:/run/secrets:ro
+      # admin-uploaded book covers — survive rebuilds/redeploys. Whether
+      # main and dev get separate volumes depends on Coolify's Compose
+      # project naming per Application — NOT verified against the live
+      # Coolify instance. Confirm before relying on this for isolation.
+      - book_cover_uploads:/app/uploads
     labels:
-      # same 1 MB request body cap the old nginx enforced (client_max_body_size 1m)
-      - traefik.http.middlewares.tl-body.buffering.maxRequestBodyBytes=1048576
+      # Must stay above backend/app/config.py's max_cover_upload_bytes
+      # (5_000_000) plus multipart overhead, or valid cover uploads are
+      # rejected here before the app's own correct check ever runs.
+      - traefik.http.middlewares.tl-body.buffering.maxRequestBodyBytes=6291456
     depends_on:
       db:
         condition: service_healthy
@@ -42,3 +53,4 @@ services:
 
 volumes:
   pgdata:
+  book_cover_uploads:
