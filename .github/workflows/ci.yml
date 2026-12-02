@@ -101,4 +101,13 @@ jobs:
             sleep 10
           done
           [ "$status" = finished ] || { echo "Timed out waiting for deployment $dep"; exit 1; }
-          curl -fsS --retry 5 --retry-delay 5 "$SITE_URL/api/health"
+          # -f only checks the HTTP status code, which stays 200 even if the
+          # frontend's SPA fallback silently swallows the request and serves
+          # index.html instead of the API response (exactly what happened
+          # when /api/* wasn't routed to the api service) — assert the
+          # content-type too so that regression can't ship unnoticed again.
+          ct=$(curl -fsS --retry 5 --retry-delay 5 -o /dev/null -w '%{content_type}' "$SITE_URL/api/health")
+          case "$ct" in
+            application/json*) echo "OK: /api/health -> $ct" ;;
+            *) echo "Smoke test failed: /api/health returned Content-Type '$ct' instead of JSON - API routing is likely broken (frontend serving the SPA shell)"; exit 1 ;;
+          esac

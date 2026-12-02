@@ -102,6 +102,11 @@ add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" alway
 proxy_set_header X-Forwarded-Proto $scheme;
 proxy_set_header X-Forwarded-For $remote_addr;   # overwrite, do NOT append
 proxy_set_header Host $host;
+# client_max_body_size must stay above backend's max_cover_upload_bytes
+# (5_000_000) plus multipart overhead, or nginx's own 1m default 413s a
+# valid cover upload before the app's own correct check ever runs — put
+# this inside the /api/ location (or the server block).
+client_max_body_size 6291456;
 
 # Plain-HTTP server block: redirect everything to HTTPS, don't proxy it.
 server {
