@@ -19,6 +19,7 @@ COPY migrations ./migrations
 COPY alembic.ini entrypoint.sh ./
 RUN chmod +x entrypoint.sh \
     && useradd -m appuser \
+    && mkdir -p /app/uploads/covers \
     && chown -R appuser /app
 USER appuser
 
