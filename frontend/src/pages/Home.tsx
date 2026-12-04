@@ -4,14 +4,23 @@ import { Container, Reveal, SectionHead } from '../lib/ui'
 import { JournalMark, HelixLines } from '../components/Marks'
 import Flywheel from '../components/Flywheel'
 import LogoMarquee from '../components/LogoMarquee'
+import { Seo } from '../lib/seo'
 import {
   PILLARS,
   AUTHOR_SERVICES,
 } from '../lib/content'
 
+const DESCRIPTION =
+  'Trueline Publisher is an international academic publisher advancing research across biomedical sciences, engineering, technology, management and multidisciplinary fields through rigorous peer review, ethical publishing and books, conference proceedings and global research visibility.'
+
 export default function Home() {
   return (
     <>
+      <Seo
+        title="International Multidisciplinary Academic Publisher"
+        description={DESCRIPTION}
+        path="/"
+      />
       <Hero />
       <LogoMarquee />
       <Pillars />

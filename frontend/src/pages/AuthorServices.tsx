@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Container, Reveal } from '../lib/ui'
 import { AUTHOR_SERVICE_CATEGORIES, type ServiceCategory } from '../lib/authorServices'
+import { Seo } from '../lib/seo'
 
 function CategoryCard({ category, index }: { category: ServiceCategory; index: number }) {
   return (
@@ -31,11 +32,18 @@ export default function AuthorServices() {
 
   return (
     <>
+      <Seo
+        title="Author Publishing Services"
+        description="Transparent, optional author publishing services — book publication, research development, manuscript and thesis editing, data analysis, publication support, conference organisation and industry reports — firewalled from every editorial decision."
+        path="/author-services"
+      />
       <section className="scroll-mt-28 bg-paper pb-16 pt-[112px] sm:pb-20">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Reveal>
-              <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">Explore our services</h2>
+              {/* Page's one real H1 — previously an h2 with no h1 anywhere
+                  on this page at all. */}
+              <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">Explore our services</h1>
             </Reveal>
           </div>
         </Container>

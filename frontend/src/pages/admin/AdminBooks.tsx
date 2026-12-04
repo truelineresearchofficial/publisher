@@ -39,12 +39,6 @@ function rowStateFrom(book: AdminBookOut): RowState {
   }
 }
 
-const isbnBadgeClass: Record<AdminBookOut['isbn_verification'], string> = {
-  verified: 'border-brand-200 bg-brand-50 text-brand-700',
-  unresolved: 'border-gold/30 bg-gold/10 text-ink-soft',
-  missing: 'text-ink-faint',
-}
-
 export default function AdminBooks() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -259,9 +253,8 @@ export default function AdminBooks() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`badge ${isbnBadgeClass[book.isbn_verification]}`}>
+                      <span className="badge text-ink-soft">
                         {book.isbn_formatted ?? book.isbn ?? 'pending'}
-                        {book.isbn_verification === 'unresolved' && ' ⚠'}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-ink">{book.price ? `₹${book.price}` : '—'}</td>

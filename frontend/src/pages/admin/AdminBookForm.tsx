@@ -102,7 +102,6 @@ export default function AdminBookForm() {
 
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [isbnWarning, setIsbnWarning] = useState(false)
   const [savedBanner, setSavedBanner] = useState(false)
 
   /** Resyncs every local field from the authoritative server response —
@@ -131,7 +130,6 @@ export default function AdminBookForm() {
       coverVisible: book.cover_visible,
     })
     setCoverPreview(resolveCoverUrl(book.cover_image_path))
-    setIsbnWarning(book.isbn_verification === 'unresolved')
   }
 
   useEffect(() => {
@@ -426,11 +424,6 @@ export default function AdminBookForm() {
               onChange={(e) => setIsbn(e.target.value)}
               className={`mt-1.5 ${FIELD}`}
             />
-            {isbnWarning && (
-              <p className="mt-1 text-[12px] font-medium text-gold">
-                This ISBN appears to be used by another book — please verify before relying on it.
-              </p>
-            )}
           </div>
 
           <div className="block">

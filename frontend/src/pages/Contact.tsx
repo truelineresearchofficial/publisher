@@ -6,9 +6,10 @@ import PhoneInput from 'react-phone-input-2'
 import type { CountryData } from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import { Container, Reveal } from '../lib/ui'
-import { OFFICES } from '../lib/content'
+import { BRAND, OFFICES } from '../lib/content'
 import { submitForm, SubmitError } from '../lib/submit'
 import { postToContactSheet } from '../lib/googleSheet'
+import { JsonLd, Seo, SITE_URL } from '../lib/seo'
 
 const [hq, ...branches] = OFFICES
 
@@ -98,6 +99,31 @@ export default function Contact() {
 
   return (
     <>
+      <Seo
+        title="Contact Us"
+        description="Get in touch with Trueline Publisher's publishing team — WhatsApp, email, phone (Tamil Nadu and Kerala offices) or our contact form for book publication, research publication and institutional partnership enquiries."
+        path="/contact"
+      />
+      <JsonLd
+        id="contact-jsonld"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Trueline Publisher',
+          url: `${SITE_URL}/contact`,
+          about: {
+            '@type': 'Organization',
+            name: BRAND.name,
+            email: BRAND.email,
+            contactPoint: OFFICES.map((o) => ({
+              '@type': 'ContactPoint',
+              contactType: 'customer support',
+              areaServed: o.city,
+              email: BRAND.email,
+            })),
+          },
+        }}
+      />
       <section className="bg-paper pt-[112px] pb-16 sm:pb-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">

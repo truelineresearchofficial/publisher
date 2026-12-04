@@ -31,6 +31,8 @@ import AdminRegistrations from './pages/admin/AdminRegistrations'
 import AdminRegistrationDetail from './pages/admin/AdminRegistrationDetail'
 import AdminAuditLog from './pages/admin/AdminAuditLog'
 import RequireAdminAuth from './components/admin/RequireAdminAuth'
+import { JsonLd, Seo, SITE_URL, SITE_NAME } from './lib/seo'
+import { BRAND } from './lib/content'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -48,6 +50,42 @@ function ScrollManager() {
   return null
 }
 
+/** Organization + WebSite JSON-LD, rendered once site-wide (not per admin
+ * page — admin gets its own noindex below instead). Only real, published
+ * contact/brand facts from `lib/content.ts` — nothing invented. */
+function SiteJsonLd() {
+  return (
+    <JsonLd
+      id="site-jsonld"
+      data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
+            name: SITE_NAME,
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo.png`,
+            email: BRAND.email,
+            telephone: BRAND.phone1.replace(/^[A-Z]+\s*:\s*/, ''),
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: BRAND.hq,
+            },
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            name: SITE_NAME,
+            url: SITE_URL,
+            publisher: { '@id': `${SITE_URL}/#organization` },
+          },
+        ],
+      }}
+    />
+  )
+}
+
 export default function App() {
   const { pathname } = useLocation()
   // Admin pages get their own minimal chrome — no public nav/footer, and
@@ -57,6 +95,19 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollManager />
+      <SiteJsonLd />
+      {isAdmin && (
+        // robots.txt already disallows crawling /admin outright — this is
+        // defence in depth per the project's indexing-protection policy,
+        // for the case a bot reaches an admin URL via a stray external link
+        // rather than by crawling it directly.
+        <Seo
+          title="Admin"
+          description="Trueline Publisher admin — authentication required."
+          path={pathname}
+          robots="noindex,nofollow"
+        />
+      )}
       {!isAdmin && <Nav />}
       <main className="flex-1">
         <Routes>

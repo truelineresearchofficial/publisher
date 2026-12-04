@@ -1,2 +1,8 @@
 User-agent: *
 Disallow: /admin
+# /cart and /checkout stay crawlable (they're not private — robots.txt
+# Disallow is not a substitute for noindex) but carry a noindex meta tag
+# instead, since they're per-visitor transactional pages with no content
+# worth ranking.
+
+Sitemap: https://www.truelinepublisher.in/sitemap.xml

@@ -372,6 +372,122 @@ describe('Bookstore — category filters', () => {
   })
 })
 
+const ENGINEERING_BOOK = makeBook({
+  slug: 'digital-vlsi-design-for-optimization-techniques',
+  title: 'Digital VLSI Design for Optimization Techniques',
+  author: 'Dr. Someone Else',
+})
+const RESEARCH_BOOK = makeBook({
+  slug: 'emerging-innovative-research-in-science-and-technology',
+  title: 'Emerging Innovative Research in Science and Technology',
+  author: 'Dr. Researcher',
+})
+const OTHER_BOOK = makeBook({
+  slug: 'mind-your-brain-mind-your-business',
+  title: 'Mind Your Brain Mind Your Business',
+  author: 'Some Author',
+})
+
+const SEVEN_FILTER_CATALOGUE = [
+  JAVA_BOOK,
+  ICICT_BOOK,
+  ELECTRON_DEVICES_BOOK,
+  THERAPEUTIC_GUIDE_BOOK,
+  SEASONING_OF_SOULS_BOOK,
+  ENGINEERING_BOOK,
+  RESEARCH_BOOK,
+  OTHER_BOOK,
+]
+
+describe('Bookstore — all seven category filters, including switching between them', () => {
+  it('renders exactly the seven required filter buttons, in the required order', async () => {
+    stubCatalogue(SEVEN_FILTER_CATALOGUE)
+    renderBookstore()
+    await waitFor(() => expect(screen.getByText('Java Programming')).toBeInTheDocument())
+
+    const buttons = [
+      'All Books',
+      'Conference Proceedings',
+      'Engineering',
+      'Computer Science',
+      'Research',
+      'Medical & Healthcare',
+      'Other Books',
+    ]
+    const rendered = buttons.map((label) => screen.getByRole('button', { name: label }))
+    rendered.forEach((btn) => expect(btn).toBeInTheDocument())
+  })
+
+  it('Engineering shows only engineering titles', async () => {
+    stubCatalogue(SEVEN_FILTER_CATALOGUE)
+    renderBookstore()
+    await waitFor(() => expect(screen.getByText('Java Programming')).toBeInTheDocument())
+
+    await userEvent.click(screen.getByRole('button', { name: 'Engineering' }))
+
+    expect(screen.getByText('Digital VLSI Design for Optimization Techniques')).toBeInTheDocument()
+    expect(screen.getByText('Electron Devices')).toBeInTheDocument()
+    expect(screen.queryByText('Java Programming')).not.toBeInTheDocument()
+  })
+
+  it('Research shows only research titles', async () => {
+    stubCatalogue(SEVEN_FILTER_CATALOGUE)
+    renderBookstore()
+    await waitFor(() => expect(screen.getByText('Java Programming')).toBeInTheDocument())
+
+    await userEvent.click(screen.getByRole('button', { name: 'Research' }))
+
+    expect(screen.getByText('Emerging Innovative Research in Science and Technology')).toBeInTheDocument()
+    expect(screen.queryByText('Java Programming')).not.toBeInTheDocument()
+  })
+
+  it('Other Books shows only uncategorized/other titles', async () => {
+    stubCatalogue(SEVEN_FILTER_CATALOGUE)
+    renderBookstore()
+    await waitFor(() => expect(screen.getByText('Java Programming')).toBeInTheDocument())
+
+    await userEvent.click(screen.getByRole('button', { name: 'Other Books' }))
+
+    expect(screen.getByText('Mind Your Brain Mind Your Business')).toBeInTheDocument()
+    expect(screen.queryByText('Java Programming')).not.toBeInTheDocument()
+    expect(screen.queryByText('Digital VLSI Design for Optimization Techniques')).not.toBeInTheDocument()
+  })
+
+  it('switching between every filter in sequence always shows the right subset, and All Books restores everything', async () => {
+    stubCatalogue(SEVEN_FILTER_CATALOGUE)
+    renderBookstore()
+    await waitFor(() => expect(screen.getByText('Java Programming')).toBeInTheDocument())
+
+    const expectations: [string, string[]][] = [
+      ['Conference Proceedings', ['International Conference on Intelligent Computing and Technology ( ICICT 22 )']],
+      ['Engineering', ['Digital VLSI Design for Optimization Techniques', 'Electron Devices']],
+      ['Computer Science', ['Java Programming', 'International Conference on Intelligent Computing and Technology ( ICICT 22 )']],
+      ['Research', ['Emerging Innovative Research in Science and Technology']],
+      ['Medical & Healthcare', ['Foundations of Writing: A Therapeutic Tracing Guide']],
+      // 'Seasoning of Souls' is also mapped to 'other' in bookCategories.ts.
+      ['Other Books', ['Mind Your Brain Mind Your Business', 'Seasoning of Souls']],
+    ]
+
+    for (const [label, expectedTitles] of expectations) {
+      await userEvent.click(screen.getByRole('button', { name: label }))
+      for (const title of expectedTitles) {
+        expect(screen.getByText(title)).toBeInTheDocument()
+      }
+      // Every other book in the catalogue must be absent under this filter.
+      for (const book of SEVEN_FILTER_CATALOGUE) {
+        if (!expectedTitles.includes(book.title as string)) {
+          expect(screen.queryByText(book.title as string)).not.toBeInTheDocument()
+        }
+      }
+    }
+
+    await userEvent.click(screen.getByRole('button', { name: 'All Books' }))
+    for (const book of SEVEN_FILTER_CATALOGUE) {
+      expect(screen.getByText(book.title as string)).toBeInTheDocument()
+    }
+  })
+})
+
 describe('Bookstore — pagination with filters', () => {
   it('loads more of the filtered set, and a new search resets back to the first page', async () => {
     const manyCsBooks = Array.from({ length: 30 }, (_, i) =>

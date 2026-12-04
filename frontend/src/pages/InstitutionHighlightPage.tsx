@@ -15,6 +15,7 @@ import {
   CollaborationMark,
 } from '../components/HeroMarks'
 import type { InstitutionHighlight } from '../lib/institutionHighlights'
+import { JsonLd, Seo, SITE_URL } from '../lib/seo'
 
 // Topic-specific hero illustration per highlight (by id).
 const HIGHLIGHT_ART: Record<string, ComponentType<{ className?: string }>> = {
@@ -40,6 +41,19 @@ export default function InstitutionHighlightPage({ highlight }: { highlight: Ins
 
   return (
     <>
+      <Seo title={highlight.title} description={highlight.intro} path={highlight.route} />
+      <JsonLd
+        id="institution-highlight-breadcrumb-jsonld"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Institutions', item: `${SITE_URL}/institutions` },
+            { '@type': 'ListItem', position: 3, name: highlight.title, item: `${SITE_URL}${highlight.route}` },
+          ],
+        }}
+      />
       {/* ── Hero banner + large title + short introduction ── */}
       <PageHero
         audience={highlight.audience}

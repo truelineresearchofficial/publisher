@@ -7,6 +7,7 @@ import { BooksMark } from '../components/HeroMarks'
 import { BooksApiError, fetchAllBooks, formatPrice, getCoverUrl, type BookSummary } from '../lib/books'
 import { CATEGORIES, matchesCategory, type CategoryKey } from '../lib/bookCategories'
 import { useCart } from '../context/CartContext'
+import { Seo } from '../lib/seo'
 
 const PAGE_SIZE = 24
 
@@ -171,6 +172,11 @@ export default function Bookstore() {
 
   return (
     <>
+      <Seo
+        title="Bookstore — Academic Books & Conference Proceedings"
+        description="Browse Trueline Publisher's bookstore: conference proceedings, engineering, computer science, research, and medical & healthcare titles — edited volumes and monographs with ISBN, authorship and pricing for every title."
+        path="/bookstore"
+      />
       <PageHero
         eyebrow="Bookstore"
         title="Browse our published books & proceedings."

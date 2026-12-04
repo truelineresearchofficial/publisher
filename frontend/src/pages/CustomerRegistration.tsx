@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Container, Reveal, SectionHead } from '../lib/ui'
 import { submitRegistration, RegistrationError } from '../lib/registration'
+import { Seo } from '../lib/seo'
 
 const FIELD_BASE =
   'h-11 w-full rounded-xl border border-line-2 bg-canvas px-4 text-[14.5px] text-ink focus:border-brand-400 focus:bg-white focus:outline-none'
@@ -45,8 +46,15 @@ export default function CustomerRegistration() {
 
   return (
     <section className="bg-canvas pb-20 pt-[112px] sm:pb-24">
+      <Seo
+        title="Customer Registration"
+        description="Register your details with Trueline Publisher. Our team reviews every registration before it's approved."
+        path="/register"
+        robots="noindex,follow"
+      />
       <Container>
         <SectionHead
+          as="h1"
           eyebrow="Register"
           title="Customer Registration"
           intro="Register your details with Trueline Publisher. Our team reviews every registration before it's approved."

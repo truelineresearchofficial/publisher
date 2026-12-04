@@ -18,6 +18,7 @@ import PageHero from '../components/PageHero'
 import { CentreMark } from '../components/HeroMarks'
 import { INSTITUTION_TRACKS, INSTITUTION_HIGHLIGHTS } from '../lib/content'
 import { INSTITUTION_HIGHLIGHT_BY_ID } from '../lib/institutionHighlights'
+import { Seo } from '../lib/seo'
 
 // Card icon per highlight, keyed by id (matches INSTITUTION_HIGHLIGHTS).
 const HIGHLIGHT_ICONS: Record<string, LucideIcon> = {
@@ -35,6 +36,11 @@ const HIGHLIGHT_ICONS: Record<string, LucideIcon> = {
 export default function Institutions() {
   return (
     <>
+      <Seo
+        title="Institutional Publishing Partnerships"
+        description="Institutional publishing, proceedings and editorial partnerships — for colleges, universities and academic institutions building research-publishing capability."
+        path="/institutions"
+      />
       <PageHero
         audience="Universities · Colleges · Institutions"
         eyebrow="For institutions"

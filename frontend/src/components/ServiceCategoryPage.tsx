@@ -15,6 +15,8 @@ import {
   ReportMark,
 } from './HeroMarks'
 import type { ServiceCategory } from '../lib/authorServices'
+import { JsonLd, Seo, SITE_URL } from '../lib/seo'
+import { BRAND } from '../lib/content'
 
 // Topic-specific hero illustration per service category (by slug).
 const SERVICE_ART: Record<string, ComponentType<{ className?: string }>> = {
@@ -49,6 +51,31 @@ export default function ServiceCategoryPage({ category }: { category: ServiceCat
 
   return (
     <>
+      <Seo title={category.title} description={category.blurb} path={category.route} />
+      <JsonLd
+        id="service-category-jsonld"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: category.title,
+          description: category.blurb,
+          url: `${SITE_URL}${category.route}`,
+          provider: { '@type': 'Organization', name: BRAND.name, url: SITE_URL },
+          areaServed: 'Worldwide',
+        }}
+      />
+      <JsonLd
+        id="service-category-breadcrumb-jsonld"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Author Services', item: `${SITE_URL}/author-services` },
+            { '@type': 'ListItem', position: 3, name: category.title, item: `${SITE_URL}${category.route}` },
+          ],
+        }}
+      />
       <PageHero
         audience="Author Services"
         eyebrow={category.title}

@@ -1,16 +1,23 @@
 import { ShieldCheck, Scale, Eye, GitBranch } from 'lucide-react'
 import { Container, Reveal, SectionHead } from '../lib/ui'
 import { REVIEW_STEPS, REVIEW_FACTS } from '../lib/content'
+import { Seo } from '../lib/seo'
 
 export default function EditorialStandards() {
   return (
     <>
+      <Seo
+        title="Editorial Standards & Peer Review"
+        description="Author and reviewer identities are mutually masked. At least two independent experts assess every manuscript, and the handling editor decides on scientific merit — never on who the author is, or what they have paid for."
+        path="/editorial-standards"
+      />
       {/* The model */}
       <section className="bg-paper pt-[112px] pb-20 sm:pb-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <SectionHead
+                as="h1"
                 eyebrow="The review model"
                 title="Double-blind, independent, and decided on science alone."
                 intro="Author and reviewer identities are mutually masked. At least two independent experts assess every manuscript, and the handling editor decides on scientific merit — never on who the author is, or what they have paid for."

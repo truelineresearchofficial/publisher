@@ -27,6 +27,7 @@ from app.routers import (
     health,
     orders,
     registrations,
+    sitemap,
     submissions,
 )
 from app.services.reconciler import reconciler_loop
@@ -169,6 +170,10 @@ app.include_router(admin_books.router, prefix="/api/v1")
 app.include_router(admin_orders.router, prefix="/api/v1")
 app.include_router(admin_audit.router, prefix="/api/v1")
 app.include_router(admin_registrations.router, prefix="/api/v1")
+# No /api prefix — this needs to live at the literal root path a crawler
+# expects (/sitemap.xml). frontend/nginx/default.conf proxies that exact
+# path to this container the same way it already proxies /api/.
+app.include_router(sitemap.router)
 
 # Admin-uploaded cover images — public, unauthenticated (cover art must be
 # visible on the storefront), served directly by the API so this needs no

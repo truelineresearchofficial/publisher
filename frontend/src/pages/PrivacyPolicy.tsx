@@ -1,4 +1,5 @@
 import { Container, Reveal, SectionHead } from '../lib/ui'
+import { Seo } from '../lib/seo'
 
 const POINTS: { title: string; body: string }[] = [
   {
@@ -36,8 +37,14 @@ const POINTS: { title: string; body: string }[] = [
 export default function PrivacyPolicy() {
   return (
     <section className="bg-canvas pb-20 pt-[112px] sm:pb-24">
+      <Seo
+        title="Privacy Policy"
+        description="How Trueline Publisher collects, uses and protects your personal information."
+        path="/privacy"
+      />
       <Container>
         <SectionHead
+          as="h1"
           eyebrow="Legal"
           title="Privacy Policy"
           intro="How Trueline Publisher collects, uses and protects your personal information."

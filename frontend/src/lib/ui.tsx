@@ -51,13 +51,21 @@ export function SectionHead({
   intro,
   align = 'left',
   className = '',
+  as = 'h2',
 }: {
   eyebrow?: string
   title: ReactNode
   intro?: ReactNode
   align?: 'left' | 'center'
   className?: string
+  /** Defaults to 'h2' (a subsection heading under a page's real h1, e.g. in
+   * About.tsx). Pass 'h1' only at a page's own opening SectionHead when it
+   * is literally the only heading on that page (e.g. EditorialStandards,
+   * Indexing, TermsAndConditions, PrivacyPolicy, CustomerRegistration —
+   * none of which use `PageHero`, which already renders its own h1). */
+  as?: 'h1' | 'h2'
 }) {
+  const Heading = as
   return (
     <div className={`${align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'} ${className}`}>
       {eyebrow &&
@@ -73,7 +81,7 @@ export function SectionHead({
           </Reveal>
         ))}
       <Reveal delay={0.05}>
-        <h2 className="font-display text-6xl font-bold text-ink">{title} </h2>
+        <Heading className="font-display text-6xl font-bold text-ink">{title} </Heading>
       </Reveal>
       {intro && (
         <Reveal delay={0.1}>

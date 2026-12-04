@@ -14,6 +14,18 @@ import { useCart } from '../context/CartContext'
 import { createOrder, OrderApiError, type OrderOut } from '../lib/orders'
 import { formatPrice } from '../lib/books'
 import { consumeBuyNow, type BuyNowItem } from '../lib/buyNow'
+import { Seo } from '../lib/seo'
+
+// Transactional, per-visitor page — never worth ranking. Order numbers,
+// names and addresses entered here are never put into any SEO/meta tag.
+const CHECKOUT_SEO = (
+  <Seo
+    title="Checkout"
+    description="Complete your Trueline Publisher bookstore order."
+    path="/checkout"
+    robots="noindex,follow"
+  />
+)
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^[0-9+\-\s()]{7,20}$/
@@ -168,6 +180,7 @@ export default function Checkout() {
   if (items.length === 0 && !placedOrder) {
     return (
       <section className="grid min-h-[60vh] place-items-center bg-canvas pt-[96px]">
+        {CHECKOUT_SEO}
         <Container className="text-center">
           <p className="font-display text-2xl font-semibold text-ink">Your cart is empty.</p>
           <Link to="/bookstore" className="btn-brand mt-7 inline-flex h-11 px-6">
@@ -188,6 +201,7 @@ export default function Checkout() {
 
     return (
       <section className="bg-canvas pb-20 pt-[112px]">
+        {CHECKOUT_SEO}
         <Container className="max-w-lg">
           <Reveal>
             <div className="card p-6 text-center sm:p-8">
@@ -260,6 +274,7 @@ export default function Checkout() {
 
   return (
     <section className="bg-canvas pb-20 pt-[112px]">
+      {CHECKOUT_SEO}
       <Container>
         <Reveal>
           <h1 className="font-display text-3xl font-semibold text-ink">Checkout</h1>

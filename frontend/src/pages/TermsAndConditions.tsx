@@ -1,4 +1,5 @@
 import { Container, Reveal, SectionHead } from '../lib/ui'
+import { Seo } from '../lib/seo'
 
 const POINTS: { title: string; body: string }[] = [
   {
@@ -35,9 +36,16 @@ const POINTS: { title: string; body: string }[] = [
 
 export default function TermsAndConditions() {
   return (
-    <section className="bg-canvas pb-20 pt-[112px] sm:pb-24">
+    <>
+      <Seo
+        title="Terms & Conditions"
+        description="The terms below apply to every order placed through the Trueline Publisher bookstore."
+        path="/terms"
+      />
+      <section className="bg-canvas pb-20 pt-[112px] sm:pb-24">
       <Container>
         <SectionHead
+          as="h1"
           eyebrow="Legal"
           title="Terms & Conditions"
           intro="The terms below apply to every order placed through the Trueline Publisher bookstore."
@@ -56,6 +64,7 @@ export default function TermsAndConditions() {
           ))}
         </ol>
       </Container>
-    </section>
+      </section>
+    </>
   )
 }

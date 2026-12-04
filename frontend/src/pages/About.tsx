@@ -6,6 +6,7 @@ import { Container, Reveal, SectionHead } from '../lib/ui'
 import PageHero from '../components/PageHero'
 import { PublishingMark } from '../components/HeroMarks'
 import { PILLARS } from '../lib/content'
+import { Seo } from '../lib/seo'
 
 /** Count from 0 to `value` once the number scrolls into view; honors reduced-motion. */
 function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
@@ -54,6 +55,11 @@ const IMPACT_STATS = [
 export default function About() {
   return (
     <>
+      <Seo
+        title="About Us"
+        description="We exist to convert research output into credibility. Trueline Publisher leads with editorial standards, indexing transparency, peer-review integrity and credible people — because that is what lets institutions and authors trust what we publish."
+        path="/about"
+      />
       <PageHero
         eyebrow="About Trueline Publisher"
         title="A trust-led, multidisciplinary academic publisher."

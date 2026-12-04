@@ -99,6 +99,105 @@ const BOOK_CATEGORIES: Record<string, CategoryKey[]> = {
   // "மருத்துவ சேவையும் தரமும்" — "Medical Service and Quality".
   '%e0%ae%ae%e0%ae%b0%e0%af%81%e0%ae%a4%e0%af%8d%e0%ae%a4%e0%af%81%e0%ae%b5-%e0%ae%9a%e0%af%87%e0%ae%b5%e0%af%88%e0%ae%af%e0%af%81%e0%ae%ae%e0%af%8d-%e0%ae%a4%e0%ae%b0%e0%ae%ae%e0%af%81%e0%ae%ae%e0%af%8d':
     ['medical'],
+
+  // Added later than the entries above — every one of these previously fell
+  // through to the 'other' default simply because it was never classified,
+  // not because 'other' was actually correct for it.
+  '3rd-international-conference-on-building-a-sustainable-future-with-recent-trends-in-science-and-technology-2024-icost-2024-organized-by-annapoorana-engineering-college-autonomous-salem-636308-tamil-nadu-india':
+    ['conference', 'engineering'],
+  '4th-international-conference-on-building-a-sustainable-future-with-recent-trends-in-science-and-technology':
+    ['conference', 'engineering'],
+  '5th-international-conference-on-building-a-sustainable-future-with-recent-trends-in-science-and-technology':
+    ['conference', 'engineering'],
+  '6th-international-conference-on-advances-in-steel-power-and-construction-technology-icaspct-2025-organized-by-op-jindal-university':
+    ['conference', 'engineering'],
+  'artificial-organs-and-biomedical-devices': ['medical', 'engineering'],
+  // "Beyond Labels" — special-education/therapeutic-support guides (life
+  // skills, communication, fitness, safety) for special educators; closest
+  // fit is 'medical' (healthcare/therapy-adjacent), same bucket as the
+  // existing therapeutic tracing guide above.
+  'beyond-labels-an-academic-guide-for-special-educators-activities-of-daily-living-adl-living-independently-foundations-of-self-care-routine-and-daily-responsibility':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-communication-skills-paths-to-connect-building-expression-understanding-and-meaningful-interaction':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-computer-skills-technical-literacy-technology-as-a-tool-for-independence-and-opportunity':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-financial-literacy-money-matters-earning-saving-and-making-responsible-choices':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-functional-academics-learning-for-life-applying-academic-skills-in-real-world-contexts':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-mathematics-skills-numbers-in-life-developing-functional-and-logical-thinking-for-everyday-living':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-personality-development-shaping-identity-confidence-socio-emotional-competencies-and-self-presentation':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-physical-fitness-move-play-thrive-a-fitness-guide':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-safety-staying-safe-staying-aware-personal-social-and-environmental-safety-skills':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-self-advocacy-speaking-for-oneself-rights-choices-and-empowered-decision-making':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-sex-education-understanding-self-and-relationships-body-awareness-boundaries-and-emotional-safety':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-soft-skills-skills-for-success-social-emotional-and-workplace-readiness':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-vocations-pathways-to-purpose-skill-development-work-readiness-and-meaningful-careers':
+    ['medical'],
+  'beyond-labels-an-academic-guide-for-special-educators-yoga-for-good-health-balance-from-within-mind-body-harmony-for-emotional-and-physical-regulation':
+    ['medical'],
+  // Memoirs/inspirational and business/startup titles — none are
+  // engineering, CS, medical, research or conference proceedings.
+  'born-twice': ['other'],
+  'built-not-born-from-potential-to-performance-the-re-search-framework-for-industry-ready-talent':
+    ['other'],
+  'computer-organization-and-architecture': ['cs'],
+  'copy-customize-innovate-how-to-enter-a-market-before-anyone-else-and-stay': ['other'],
+  'data-driven-e-commerce-management': ['other'],
+  'data-structures-and-algorithms': ['cs'],
+  'execution-excellence-with-okrs': ['other'],
+  'first-national-conference-on-emerging-trends-in-engineering-and-technology-etet-2024-organized-by-department-of-mechanical-engineering-national-institute-of-technology-nitpy-puducherry':
+    ['conference', 'engineering'],
+  'foundations-of-data-science-using-python': ['cs'],
+  'fundable-founder': ['other'],
+  'fundamental-of-machine-learning-its-applications': ['cs'],
+  'fundamentals-of-computer-science-and-programming-concepts': ['cs'],
+  'fundraising-playbook': ['other'],
+  'intelligent-business-analytics-for-decision-making-in-digital-enterprises': ['cs'],
+  'international-conference-on-advances-in-sensors-controls-and-safety-networks-ascsn-2023-book-of-abstract-organized-by-national-institute-of-technology-puducherry-karaikal-india':
+    ['conference', 'engineering'],
+  'international-conference-on-engineering-science-and-technology-icest-2k25': ['conference', 'engineering'],
+  // Commerce/humanities-department conferences — proceedings, but not
+  // engineering/CS/medical/research subject matter, so 'conference' alone.
+  'international-conference-on-humanities-social-science-business-management-ichsbm-2k23-organized-by-department-of-commerce-ca-department-of-commerce-pa-avs-college-of-arts-science-autonomous-ramalingapuram-attur-main-road-salem-636-106':
+    ['conference'],
+  'international-conference-on-next-gen-ai-transforming-scientific-and-mathematical-research-organised-by-srm-institute-of-science-and-technology-deemed-to-be-university-tiruchirappalli':
+    ['conference', 'cs', 'research'],
+  'international-times-of-world-record': ['other'],
+  'joyspan': ['other'],
+  'milk-mountain-moonshot-how-to-build-the-impossible-without-going-broke': ['other'],
+  'national-conference-on-innovation-in-engineering-and-technology-nciet-2025': ['conference', 'engineering'],
+  'national-conference-on-recent-innovations-in-engineering-and-science-ncories-2k24':
+    ['conference', 'engineering'],
+  'national-conference-on-smart-technologies-artificial-intelligence-robotics-cybernetics-and-emerging-technologies-ncsarcet-2026-organised-by-dhanalakshmi-srinivasan-college-of-engineering-autonomous-coimbatore':
+    ['conference', 'cs', 'engineering'],
+  'one-day-international-conference-on-commerce-confluence-2026-smart-commerce-ai-driven-innovation-for-business-growth-bridging-technology-and-business-organised-by-department-of-commerce-sona-college-of-arts-and-science-salem':
+    ['conference'],
+  'one-day-national-seminar-on-sustainable-development-goals-for-inclusive-growth-infrastructure-industry-innovation-and-entrepreneurship-organised-by-department-of-commerce-sona-college-of-arts-and-science-salem':
+    ['conference'],
+  'programming-in-c': ['cs'],
+  'quantum-computing-principles-algorithms-and-hands-on-implementation': ['cs'],
+  'reach-read-run-how-to-set-goals-bigger-than-your-headcount': ['other'],
+  'rebooting-of-commerce-and-management': ['other'],
+  'red-the-elite-gymnastics-protocol': ['other'],
+  'second-international-conference-on-commerce-confluence-2025-innovation-and-digitalization-in-commerce-and-management-organised-by-sona-college-of-arts-and-science-salem-5':
+    ['conference'],
+  'second-international-conference-on-recent-trends-in-computer-science-and-data-analytics-2024-icrtcsda-24-organized-by-school-of-computing-science-department-of-computer-science-with-data-analytics-kpr-college-of-arts-science-and-research-coimbatore-on-february-02-2024':
+    ['conference', 'cs', 'research'],
+  'startup-to-market-leader-the-cci-blueprint': ['other'],
+  'the-ai-flywheel': ['other'],
+  'the-constitution-engine-how-a-company-wrote-its-limits-first-and-grew-faster-because-of-them': ['other'],
+  'the-future-of-networking-ipv6-and-multimedia-innovations': ['cs'],
+  'unreasonable-progress': ['other'],
+  'wings-from-wounds': ['other'],
 }
 
 /** Categories for a book; titles not yet classified read as 'other' rather than vanishing. */

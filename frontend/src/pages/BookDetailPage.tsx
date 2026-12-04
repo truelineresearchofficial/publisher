@@ -11,36 +11,84 @@ import {
 } from '../lib/books'
 import { useCart } from '../context/CartContext'
 import { setBuyNow } from '../lib/buyNow'
+import { absoluteUrl, JsonLd, Seo, SITE_URL, stripHtml, truncate } from '../lib/seo'
 
 const NOT_SPECIFIED = 'Not specified'
 
-/** `isbn`/`isbn_verification` come from the backend's dynamic check (fuzzy
- * match OR shared with another book) — see `_isbn_verification` in
- * `backend/app/routers/books.py`. Renders nothing at all when the admin
- * has hidden the ISBN — "ISBN pending" is only for a genuinely-missing
- * ISBN on a field that's still visible, never a placeholder for a hidden
- * one. */
+/** Maps the book's real stock_status, adjusted for the storefront's
+ * documented unlimited-ordering policy: every published book is always
+ * orderable here regardless of stock_quantity/stock_status (admin-facing
+ * bookkeeping only) — the page never shows an out-of-stock state and
+ * Add to cart/Buy now are always enabled. Schema must describe what's
+ * actually true on the page, so availability is always InStock. */
+const SCHEMA_AVAILABILITY = 'https://schema.org/InStock'
+
+function bookDescription(book: BookDetail): string {
+  if (book.description_html) {
+    return truncate(stripHtml(book.description_html), 300)
+  }
+  const authorPart = book.author_visible && book.author ? ` by ${book.author}` : ''
+  return truncate(
+    `${book.title}${authorPart} — published by Trueline Publisher. ` +
+      (book.isbn_visible && book.isbn ? `ISBN ${book.isbn_formatted ?? book.isbn}.` : ''),
+    300,
+  )
+}
+
+function bookJsonLd(
+  book: BookDetail,
+  canonicalPath: string,
+  absoluteCoverUrl: string | null,
+): Record<string, unknown> {
+  const url = absoluteUrl(canonicalPath)
+  const authors =
+    book.author_visible && book.author
+      ? book.author
+          .split(',')
+          .map((name) => name.trim())
+          .filter(Boolean)
+          .map((name) => ({ '@type': 'Person', name }))
+      : undefined
+
+  const node: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': ['Book', 'Product'],
+    name: book.title,
+    url,
+  }
+  if (authors) node.author = authors
+  if (book.isbn_visible && book.isbn) node.isbn = book.isbn
+  if (absoluteCoverUrl) node.image = absoluteCoverUrl
+  if (book.description_html) node.description = truncate(stripHtml(book.description_html), 500)
+  if (book.price) {
+    node.offers = {
+      '@type': 'Offer',
+      price: book.price,
+      priceCurrency: 'INR',
+      availability: SCHEMA_AVAILABILITY,
+      url,
+    }
+  }
+  return node
+}
+
+/** Shows only the ISBN number — no verification/duplicate status is ever
+ * surfaced here. Renders nothing at all when the admin has hidden the
+ * ISBN — "ISBN pending" is only for a genuinely-missing ISBN on a field
+ * that's still visible, never a placeholder for a hidden one. */
 function IsbnNote({ book }: { book: BookDetail }) {
   if (!book.isbn_visible) {
     return null
   }
-  if (book.isbn_verification === 'missing' || !book.isbn) {
+  if (!book.isbn) {
     return <span className="badge text-ink-faint">ISBN pending</span>
   }
-  return (
-    <span className="badge text-ink-soft">
-      ISBN {book.isbn_formatted ?? book.isbn}
-      {book.isbn_verification === 'unresolved' && (
-        <span className="font-medium text-gold"> — needs verification</span>
-      )}
-    </span>
-  )
+  return <span className="badge text-ink-soft">ISBN {book.isbn_formatted ?? book.isbn}</span>
 }
 
 function isbnHighlightValue(book: BookDetail): string {
-  if (book.isbn_verification === 'missing' || !book.isbn) return NOT_SPECIFIED
-  const formatted = book.isbn_formatted ?? book.isbn
-  return book.isbn_verification === 'unresolved' ? `${formatted} (needs verification)` : formatted
+  if (!book.isbn) return NOT_SPECIFIED
+  return book.isbn_formatted ?? book.isbn
 }
 
 export default function BookDetailPage() {
@@ -91,6 +139,14 @@ export default function BookDetailPage() {
   if (error || !book) {
     return (
       <section className="grid min-h-[60vh] place-items-center bg-canvas pt-[96px]">
+        {/* A stale/invalid slug — noindex, and overrides whatever Seo tags
+            a previously-visited book page left in the document head. */}
+        <Seo
+          title="Book Not Found"
+          description="That book could not be found in the Trueline Publisher bookstore."
+          path={`/bookstore/${slug ?? ''}`}
+          robots="noindex,follow"
+        />
         <Container className="text-center">
           <p className="font-display text-2xl font-semibold text-ink">
             {error ?? 'That book could not be found.'}
@@ -107,8 +163,42 @@ export default function BookDetailPage() {
   const regular = formatPrice(book.regular_price)
   const showStrike = regular && price && regular !== price
 
+  // encodeURIComponent, not the raw slug: matches the Link in Bookstore.tsx
+  // exactly, so a Tamil title whose stored slug is itself literal
+  // percent-encoded bytes resolves correctly rather than 404ing — see
+  // `resolveCoverUrl`'s comment in lib/books.ts for the same mechanism.
+  const canonicalPath = `/bookstore/${encodeURIComponent(book.slug)}`
+  const metaDescription = bookDescription(book)
+  const resolvedCoverUrl =
+    book.cover_visible && book.cover_image_path
+      ? getCoverUrl(book.slug, book.cover_image_path)
+      : null
+
   return (
     <section className="bg-canvas pb-20 pt-[112px]">
+      <Seo
+        title={book.title}
+        description={metaDescription}
+        path={canonicalPath}
+        ogType="book"
+        image={resolvedCoverUrl ? absoluteUrl(resolvedCoverUrl) : undefined}
+      />
+      <JsonLd
+        id="book-jsonld"
+        data={bookJsonLd(book, canonicalPath, resolvedCoverUrl ? absoluteUrl(resolvedCoverUrl) : null)}
+      />
+      <JsonLd
+        id="book-breadcrumb-jsonld"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Bookstore', item: absoluteUrl('/bookstore') },
+            { '@type': 'ListItem', position: 3, name: book.title, item: absoluteUrl(canonicalPath) },
+          ],
+        }}
+      />
       <Container>
         <Reveal>
           <Link to="/bookstore" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-ink-soft hover:text-ink">

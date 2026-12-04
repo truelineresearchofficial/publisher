@@ -1,6 +1,7 @@
 import { Database } from 'lucide-react'
 import { Container, Reveal, SectionHead } from '../lib/ui'
 import { INDEXING_STATUS } from '../lib/content'
+import { Seo } from '../lib/seo'
 
 const STATE_BADGE_CLASS: Record<string, string> = {
   'Built-in': 'border-brand-200 bg-brand-50 text-brand-700',
@@ -12,9 +13,15 @@ const STATE_BADGE_CLASS: Record<string, string> = {
 export default function Indexing() {
   return (
     <>
+      <Seo
+        title="Indexing & Abstracting"
+        description="Helping authors and institutions improve research discoverability through trusted indexing guidance, metadata standards, DOI integration, Crossref registration, ORCID support, and international visibility."
+        path="/indexing"
+      />
       <section className="bg-paper pt-[112px] pb-20 sm:pb-24">
         <Container>
           <SectionHead
+            as="h1"
             eyebrow="Indexing & Abstracting"
             title="Indexing & Abstracting"
             intro="Helping authors and institutions improve research discoverability through trusted indexing guidance, metadata standards, DOI integration, Crossref registration, ORCID support, and international visibility."

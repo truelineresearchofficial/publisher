@@ -5,6 +5,13 @@ import { Container, Reveal } from '../lib/ui'
 import { useCart } from '../context/CartContext'
 import { fetchBookBySlug, formatPrice, getCoverUrl, type BookDetail } from '../lib/books'
 import type { CartItem } from '../lib/cart'
+import { Seo } from '../lib/seo'
+
+// Thin, per-visitor transactional page — never worth ranking, and the
+// cart's own contents are never put into any SEO/meta tag.
+const CART_SEO = (
+  <Seo title="Your Cart" description="Your Trueline Publisher shopping cart." path="/cart" robots="noindex,follow" />
+)
 
 interface ReconciledLine {
   item: CartItem
@@ -71,6 +78,7 @@ export default function Cart() {
   if (items.length === 0) {
     return (
       <section className="grid min-h-[60vh] place-items-center bg-canvas pt-[96px]">
+        {CART_SEO}
         <Container className="text-center">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white">
             <ShoppingCart className="h-7 w-7 text-ink-faint" />
@@ -86,6 +94,7 @@ export default function Cart() {
 
   return (
     <section className="bg-canvas pb-20 pt-[112px]">
+      {CART_SEO}
       <Container>
         <Reveal>
           <h1 className="font-display text-3xl font-semibold text-ink">Your cart</h1>

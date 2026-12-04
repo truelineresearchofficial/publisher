@@ -4,12 +4,18 @@ import { Container, Reveal, SectionHead } from '../lib/ui'
 import PageHero from '../components/PageHero'
 import { BooksMark } from '../components/HeroMarks'
 import { BOOKS } from '../lib/content'
+import { Seo } from '../lib/seo'
 
 const ICONS = [BookOpen, CalendarDays, Library, Barcode]
 
 export default function Books() {
   return (
     <>
+      <Seo
+        title="Scholarly Books & Conference Proceedings Publishing"
+        description="Peer-reviewed edited volumes, monographs and proceedings across all academic disciplines — with ISBN registration, chapter-level DOIs and distribution to academic channels."
+        path="/books"
+      />
       <PageHero
         eyebrow="Books & proceedings"
         title="Scholarly books and conference proceedings."

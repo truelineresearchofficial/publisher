@@ -1,11 +1,23 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Container } from '../lib/ui'
 import { JournalMark } from '../components/Marks'
+import { Seo } from '../lib/seo'
 
 export default function NotFound() {
+  // Canonical/OG `url` reflects whatever path actually 404'd, not a fake
+  // placeholder — a 404 page's canonical is moot for ranking either way
+  // since it's noindex, but it should still describe the real request.
+  const { pathname } = useLocation()
+
   return (
     <section className="grid min-h-[70vh] place-items-center bg-canvas pt-[112px]">
+      <Seo
+        title="Page Not Found"
+        description="This page isn't in our catalogue. Browse our books & proceedings or head back to the homepage."
+        path={pathname}
+        robots="noindex,follow"
+      />
       <Container className="text-center">
         <div className="mx-auto w-28 opacity-70">
           <JournalMark className="h-full w-full" />

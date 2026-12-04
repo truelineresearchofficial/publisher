@@ -328,7 +328,7 @@ describe('BookDetailPage — unresolved ISBN', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => UNRESOLVED_ISBN_BOOK }))
   })
 
-  it('flags a fuzzy/duplicate-assigned ISBN as needing verification instead of presenting it as confirmed', async () => {
+  it('never shows a verification caveat, even for a fuzzy/duplicate-assigned ISBN — only the ISBN number itself', async () => {
     render(
       <MemoryRouter initialEntries={[`/bookstore/${UNRESOLVED_ISBN_BOOK.slug}`]}>
         <CartProvider>
@@ -341,7 +341,8 @@ describe('BookDetailPage — unresolved ISBN', () => {
 
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Advances in Testing' })).toBeInTheDocument())
 
-    expect(screen.getAllByText(/needs verification/i).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/needs verification/i)).not.toBeInTheDocument()
+    expect(screen.getAllByText(UNRESOLVED_ISBN_BOOK.isbn_formatted).length).toBeGreaterThan(0)
   })
 })
 
