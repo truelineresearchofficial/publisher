@@ -151,7 +151,7 @@ export const GROUP_LINKS: { label: string; href: string }[] = [
   { label: 'Trueline Research', href: 'https://truelineresearch.in/' },
   { label: 'Trueline Publisher', href: 'https://truelinepublisher.in/' },
   { label: 'Trueline Spectrum', href: 'https://www.truelinespectrum.in/' },
-  { label: 'Jaeid Journal', href: 'https://www.jaeid.com/' },
+  { label: 'Jaeid Journal', href: 'https://jaieid.com/' },
   { label: 'StartNet Ventures', href: 'https://startnet.in/' },
 ]
 
