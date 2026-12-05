@@ -30,6 +30,8 @@ const CHECKOUT_SEO = (
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^[0-9+\-\s()]{7,20}$/
 const POSTAL_RE = /^[A-Za-z0-9\- ]{3,12}$/
+const NAME_RE = /^[\p{L}\p{M}\s'.-]+$/u
+const EMOJI_RE = /\p{Extended_Pictographic}/u
 
 type FieldName =
   | 'customer_name'
@@ -47,7 +49,11 @@ function validate(form: FormData): FieldErrors {
   const get = (name: string) => String(form.get(name) ?? '').trim()
   const errors: FieldErrors = {}
 
-  if (!get('customer_name')) errors.customer_name = 'Please enter your full name.'
+  const name = get('customer_name')
+  if (!name) errors.customer_name = 'Please enter your full name.'
+  else if (/\d/.test(name)) errors.customer_name = 'Name cannot contain numbers.'
+  else if (EMOJI_RE.test(name)) errors.customer_name = 'Name cannot contain emojis.'
+  else if (!NAME_RE.test(name)) errors.customer_name = 'Please enter a valid name (letters only).'
 
   const email = get('customer_email')
   if (!email) errors.customer_email = 'Please enter your email address.'

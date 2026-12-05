@@ -46,17 +46,72 @@ const SUBJECTS = [
 const FIELD_BASE =
   'h-11 w-full rounded-xl border border-line-2 bg-canvas px-4 text-[14.5px] text-ink focus:border-brand-400 focus:bg-white focus:outline-none'
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const PHONE_RE = /^[0-9+\-\s()]{7,20}$/
+const NAME_RE = /^[\p{L}\p{M}\s'.-]+$/u
+const EMOJI_RE = /\p{Extended_Pictographic}/u
+
+type ContactFieldName = 'full_name' | 'email' | 'phone' | 'subject' | 'message'
+type ContactFieldErrors = Partial<Record<ContactFieldName, string>>
+
+function validateContact(values: Record<string, string>): ContactFieldErrors {
+  const errors: ContactFieldErrors = {}
+
+  const name = (values.full_name ?? '').trim()
+  if (!name) errors.full_name = 'Please enter your full name.'
+  else if (/\d/.test(name)) errors.full_name = 'Name cannot contain numbers.'
+  else if (EMOJI_RE.test(name)) errors.full_name = 'Name cannot contain emojis.'
+  else if (!NAME_RE.test(name)) errors.full_name = 'Please enter a valid name (letters only).'
+
+  const email = (values.email ?? '').trim()
+  if (!email) errors.email = 'Please enter your email address.'
+  else if (!EMAIL_RE.test(email)) errors.email = 'Invalid email address format.'
+
+  const phone = (values.phone ?? '').trim()
+  if (!phone) errors.phone = 'Please enter your phone number.'
+  else if (!PHONE_RE.test(phone)) errors.phone = 'Please enter a valid phone number.'
+
+  if (!(values.subject ?? '').trim()) errors.subject = 'Please select a subject.'
+  if (!(values.message ?? '').trim()) errors.message = 'Please enter your message.'
+
+  return errors
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null
+  return (
+    <p id={id} role="alert" className="mt-1.5 text-[12.5px] text-red-600">
+      {message}
+    </p>
+  )
+}
+
 export default function Contact() {
   const [sent, setSent] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [values, setValues] = useState<Record<string, string>>({})
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({})
   const [hp, setHp] = useState('')
 
-  const set = (key: string, val: string) => setValues((v) => ({ ...v, [key]: val }))
+  const set = (key: string, val: string) => {
+    setValues((v) => ({ ...v, [key]: val }))
+    setFieldErrors((prev) => {
+      if (!prev[key as ContactFieldName]) return prev
+      const next = { ...prev }
+      delete next[key as ContactFieldName]
+      return next
+    })
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    const errors = validateContact(values)
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      return
+    }
+    setFieldErrors({})
     setSubmitting(true)
     setError(null)
     try {
@@ -193,7 +248,7 @@ export default function Contact() {
                     </p>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="mt-7 grid gap-4 sm:grid-cols-2">
+                  <form onSubmit={handleSubmit} noValidate className="mt-7 grid gap-4 sm:grid-cols-2">
                     {/* honeypot — off-screen; bots fill it and are silently dropped */}
                     <input
                       type="text"
@@ -214,8 +269,11 @@ export default function Contact() {
                         placeholder="Enter your full name"
                         value={values.full_name ?? ''}
                         onChange={(e) => set('full_name', e.target.value)}
-                        className={`mt-1.5 ${FIELD_BASE}`}
+                        aria-invalid={Boolean(fieldErrors.full_name)}
+                        aria-describedby={fieldErrors.full_name ? 'full_name-error' : undefined}
+                        className={`mt-1.5 ${FIELD_BASE} aria-invalid:border-red-400`}
                       />
+                      <FieldError id="full_name-error" message={fieldErrors.full_name} />
                     </label>
 
                     <label className="block">
@@ -226,8 +284,11 @@ export default function Contact() {
                         placeholder="your.email@example.com"
                         value={values.email ?? ''}
                         onChange={(e) => set('email', e.target.value)}
-                        className={`mt-1.5 ${FIELD_BASE}`}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'email-error' : undefined}
+                        className={`mt-1.5 ${FIELD_BASE} aria-invalid:border-red-400`}
                       />
+                      <FieldError id="email-error" message={fieldErrors.email} />
                     </label>
 
                     <label className="block">
@@ -251,6 +312,7 @@ export default function Contact() {
                           inputProps={{ name: 'phone', required: true }}
                         />
                       </div>
+                      <FieldError id="phone-error" message={fieldErrors.phone} />
                     </label>
 
                     <label className="block">
@@ -260,7 +322,9 @@ export default function Contact() {
                           required
                           value={values.subject ?? ''}
                           onChange={(e) => set('subject', e.target.value)}
-                          className={`${FIELD_BASE} appearance-none pr-10 ${values.subject ? '' : 'text-ink-soft'}`}
+                          aria-invalid={Boolean(fieldErrors.subject)}
+                          aria-describedby={fieldErrors.subject ? 'subject-error' : undefined}
+                          className={`${FIELD_BASE} appearance-none pr-10 aria-invalid:border-red-400 ${values.subject ? '' : 'text-ink-soft'}`}
                         >
                           <option value="" disabled>
                             Select a subject
@@ -273,6 +337,7 @@ export default function Contact() {
                         </select>
                         <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" />
                       </div>
+                      <FieldError id="subject-error" message={fieldErrors.subject} />
                     </label>
 
                     <label className="block sm:col-span-2">
@@ -294,8 +359,11 @@ export default function Contact() {
                         placeholder="Tell us how we can help you......"
                         value={values.message ?? ''}
                         onChange={(e) => set('message', e.target.value)}
-                        className="mt-1.5 w-full rounded-xl border border-line-2 bg-canvas px-4 py-3 text-[14.5px] text-ink focus:border-brand-400 focus:bg-white focus:outline-none"
+                        aria-invalid={Boolean(fieldErrors.message)}
+                        aria-describedby={fieldErrors.message ? 'message-error' : undefined}
+                        className="mt-1.5 w-full rounded-xl border border-line-2 bg-canvas px-4 py-3 text-[14.5px] text-ink focus:border-brand-400 focus:bg-white focus:outline-none aria-invalid:border-red-400"
                       />
+                      <FieldError id="message-error" message={fieldErrors.message} />
                     </label>
 
                     {error && (
