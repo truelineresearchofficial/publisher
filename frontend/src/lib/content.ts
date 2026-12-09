@@ -151,7 +151,7 @@ export const GROUP_LINKS: { label: string; href: string }[] = [
   { label: 'Trueline Research', href: 'https://truelineresearch.in/' },
   { label: 'Trueline Publisher', href: 'https://truelinepublisher.in/' },
   { label: 'Trueline Spectrum', href: 'https://www.truelinespectrum.in/' },
-  { label: 'Jaeid Journal', href: 'https://jaieid.com/' },
+  { label: 'Jaieid Journal', href: 'https://jaieid.com/' },
   { label: 'StartNet Ventures', href: 'https://startnet.in/' },
 ]
 
@@ -289,7 +289,7 @@ export const GROUP = [
   },
   {
     id: 'jaeid Journals',
-    name: 'Jaeid Journal',
+    name: 'Jaieid Journal',
     short: 'Publishes',
     role: 'Peer-Reviewed Journal',
     body: 'Publishing high-quality original research, reviews, and case studies across AI, biomedical sciences, life sciences, engineering, technology, and multidisciplinary research through a rigorous peer-review process.',

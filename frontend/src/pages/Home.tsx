@@ -150,7 +150,7 @@ function GroupFlywheel() {
           align="center"
           eyebrow="The Trueline Group flywheel"
           title="Five organisations, one connected research and publishing ecosystem."
-          intro="Trueline Research, Trueline Publisher, Trueline Spectrum, Jaeid and StartNet work together as a single ecosystem: Trueline Research produces and supports scholarly work, Trueline Publisher and Jaeid bring it through peer review into publication, Trueline Spectrum shares it with wider audiences, and StartNet connects it to innovation, events and collaboration."
+          intro="Trueline Research, Trueline Publisher, Trueline Spectrum, Jaieid and StartNet work together as a single ecosystem: Trueline Research produces and supports scholarly work, Trueline Publisher and Jaieid bring it through peer review into publication, Trueline Spectrum shares it with wider audiences, and StartNet connects it to innovation, events and collaboration."
         />
         <div className="mt-14">
           <Flywheel />
