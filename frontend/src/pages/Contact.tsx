@@ -47,14 +47,25 @@ const FIELD_BASE =
   'h-11 w-full rounded-xl border border-line-2 bg-canvas px-4 text-[14.5px] text-ink focus:border-brand-400 focus:bg-white focus:outline-none'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const PHONE_RE = /^[0-9+\-\s()]{7,20}$/
+const PHONE_CHARS_RE = /^[0-9+\-\s()]+$/
 const NAME_RE = /^[\p{L}\p{M}\s'.-]+$/u
 const EMOJI_RE = /\p{Extended_Pictographic}/u
+
+// Mirrors backend/app/schemas/submissions.py's `_is_valid_phone_number` —
+// keep both in sync. Rejects symbol-only strings (e.g. "-------") that the
+// old bare character-class regex let through, and bounds the digit count to
+// a plausible phone number (7–15 digits, matching E.164's max length).
+function isValidPhone(raw: string): boolean {
+  if (!PHONE_CHARS_RE.test(raw)) return false
+  const digitCount = (raw.match(/\d/g) ?? []).length
+  return digitCount >= 7 && digitCount <= 15
+}
 
 type ContactFieldName = 'full_name' | 'email' | 'phone' | 'subject' | 'message'
 type ContactFieldErrors = Partial<Record<ContactFieldName, string>>
 
-function validateContact(values: Record<string, string>): ContactFieldErrors {
+// Exported for unit testing — see src/pages/__tests__/Contact.test.tsx.
+export function validateContact(values: Record<string, string>): ContactFieldErrors {
   const errors: ContactFieldErrors = {}
 
   const name = (values.full_name ?? '').trim()
@@ -69,7 +80,7 @@ function validateContact(values: Record<string, string>): ContactFieldErrors {
 
   const phone = (values.phone ?? '').trim()
   if (!phone) errors.phone = 'Please enter your phone number.'
-  else if (!PHONE_RE.test(phone)) errors.phone = 'Please enter a valid phone number.'
+  else if (!isValidPhone(phone)) errors.phone = 'Please enter a valid phone number.'
 
   if (!(values.subject ?? '').trim()) errors.subject = 'Please select a subject.'
   if (!(values.message ?? '').trim()) errors.message = 'Please enter your message.'
@@ -115,18 +126,17 @@ export default function Contact() {
     setSubmitting(true)
     setError(null)
     try {
-      // Backend contact schema has no phone/subject columns, so fold them into the
-      // free-text message and map the rest onto the `institution` variant.
-      const message = `Subject: ${values.subject ?? ''}\nPhone: ${values.phone ?? ''}\n\n${values.message ?? ''}`
       await submitForm({
         form_type: 'contact',
         variant: 'institution',
         website: hp,
         name_role: values.full_name ?? '',
         email: values.email ?? '',
+        phone: values.phone ?? '',
+        subject: values.subject ?? '',
         institution: values.organization?.trim() || '—',
         country: '—',
-        message,
+        message: values.message ?? '',
       })
       // Also mirror the raw submission into the team's Google Sheet (best-effort;
       // never blocks or breaks the success UI). Skip when the honeypot is filled
@@ -309,7 +319,12 @@ export default function Contact() {
                           specialLabel=""
                           searchPlaceholder="Search country"
                           placeholder="Enter your mobile number"
-                          inputProps={{ name: 'phone', required: true }}
+                          inputProps={{
+                            name: 'phone',
+                            required: true,
+                            'aria-invalid': Boolean(fieldErrors.phone),
+                            'aria-describedby': fieldErrors.phone ? 'phone-error' : undefined,
+                          }}
                         />
                       </div>
                       <FieldError id="phone-error" message={fieldErrors.phone} />
